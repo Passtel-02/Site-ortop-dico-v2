@@ -91,7 +91,8 @@ export default function ConfiguracoesPage() {
                 <div className="flex items-center justify-between border-t pt-6">
                   <div className="flex items-center gap-3 space-y-0.5">
                     <div className="p-2 rounded-md bg-muted">
-                      {theme === "dark" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                      {mounted && (theme === "dark" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />)}
+                      {!mounted && <div className="h-4 w-4" />} {/* Placeholder para evitar pulo de layout */}
                     </div>
                     <div>
                       <Label className="text-base cursor-pointer" htmlFor="dark-mode">Modo Escuro</Label>

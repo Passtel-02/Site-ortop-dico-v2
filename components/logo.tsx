@@ -1,14 +1,20 @@
 import Link from "next/link"
 
 interface LogoProps {
-  variant?: "light" | "dark"
+  variant?: "light" | "dark" | "sidebar"
   className?: string
 }
 
 export function Logo({ variant = "dark", className = "" }: LogoProps) {
-  const bgColor = variant === "dark" ? "bg-primary" : "bg-primary"
-  const textColor = variant === "dark" ? "text-foreground" : "text-primary-foreground"
-  const subTextColor = variant === "dark" ? "text-muted-foreground" : "text-primary-foreground/70"
+  // bgColor: O fundo do retângulo do ícone
+  const bgColor = "bg-primary" 
+  
+  // textColor/subTextColor: O texto "Ortopédica PRO" ao lado do ícone
+  // Se variant for "sidebar", usamos cores que funcionam no fundo escuro da sidebar
+  // Caso contrário, usamos cores que seguem o tema (claro/escuro)
+  const isSidebar = variant === "sidebar"
+  const textColor = isSidebar ? "text-sidebar-foreground" : "text-foreground"
+  const subTextColor = isSidebar ? "text-sidebar-foreground/70" : "text-muted-foreground"
 
   return (
     <Link href="/" className={`flex items-center gap-3 ${className}`}>

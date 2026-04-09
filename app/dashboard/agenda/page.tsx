@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useMemo } from "react"
+import { useSearchParams } from "next/navigation"
 import { supabase } from "@/lib/supabase"
 import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
@@ -15,6 +16,8 @@ export default function AgendaPage() {
   const [agendamentos, setAgendamentos] = useState<any[]>([])
   const [loading, setLoading] = useState(false)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const searchParams = useSearchParams()
+  const isNewFromDashboard = searchParams.get("action") === "new"
 
   // Form State
   const [pacienteNome, setPacienteNome] = useState("")
@@ -41,8 +44,20 @@ export default function AgendaPage() {
   useEffect(() => {
     if (date) {
       carregarAgendamentos(date)
+      
+      // Sincronizar campo de data do formulário com o calendário selecionado
+      const y = date.getFullYear()
+      const m = String(date.getMonth() + 1).padStart(2, '0')
+      const d = String(date.getDate()).padStart(2, '0')
+      setFormData(`${y}-${m}-${d}`)
     }
   }, [date])
+
+  useEffect(() => {
+    if (isNewFromDashboard) {
+      setIsDialogOpen(true)
+    }
+  }, [isNewFromDashboard])
 
   const handleSalvar = async (e: React.FormEvent) => {
     e.preventDefault()

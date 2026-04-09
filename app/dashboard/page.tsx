@@ -62,7 +62,10 @@ export default function DashboardPage() {
           <h1 className="text-2xl lg:text-3xl font-bold text-foreground">Dashboard</h1>
           <p className="text-muted-foreground capitalize">{currentDate}</p>
         </div>
-        <Button className="gap-2 w-full sm:w-auto">
+        <Button 
+          className="gap-2 w-full sm:w-auto"
+          onClick={() => router.push("/dashboard/agenda?action=new")}
+        >
           <Calendar className="h-4 w-4" />
           Nova Consulta
         </Button>

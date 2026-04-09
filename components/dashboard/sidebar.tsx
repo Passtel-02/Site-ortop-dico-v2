@@ -31,7 +31,7 @@ export function DashboardSidebar() {
   return (
     <aside className="hidden lg:flex flex-col w-64 bg-sidebar border-r border-sidebar-border">
       <div className="p-6 border-b border-sidebar-border">
-        <Logo variant="light" />
+        <Logo variant="sidebar" />
       </div>
       
       <nav className="flex-1 p-4 space-y-1">

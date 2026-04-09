@@ -22,6 +22,18 @@ interface DashboardHeaderProps {
 }
 
 export function DashboardHeader({ onMenuToggle, isMenuOpen }: DashboardHeaderProps) {
+  const [notifications, setNotifications] = useState([
+    { id: 1, title: "Novo Paciente", description: "Jonathan foi cadastrado com sucesso.", time: "5 min atrás", read: false },
+    { id: 2, title: "Consulta Cancelada", description: "Paciente Maria cancelou o horário das 14h.", time: "1h atrás", read: false },
+    { id: 3, title: "Backup Concluído", description: "O banco de dados foi sincronizado.", time: "3h atrás", read: false },
+  ])
+
+  const unreadCount = notifications.filter(n => !n.read).length
+
+  const markAllRead = () => {
+    setNotifications(notifications.map(n => ({ ...n, read: true })))
+  }
+
   return (
     <header className="sticky top-0 z-40 bg-card border-b border-border">
       <div className="flex h-16 items-center justify-between px-4 lg:px-6">
@@ -50,12 +62,43 @@ export function DashboardHeader({ onMenuToggle, isMenuOpen }: DashboardHeaderPro
         
         <div className="flex items-center gap-2">
           <ModeToggle />
-          <Button variant="ghost" size="icon" className="relative">
-            <Bell className="h-5 w-5" />
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-destructive text-destructive-foreground text-xs rounded-full flex items-center justify-center">
-              3
-            </span>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="relative transition-all hover:bg-muted">
+                <Bell className="h-5 w-5" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-destructive text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-in zoom-in-50 duration-300">
+                    {unreadCount}
+                  </span>
+                )}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-80">
+              <div className="flex items-center justify-between px-4 py-2 border-b">
+                 <DropdownMenuLabel className="p-0">Notificações</DropdownMenuLabel>
+                 <Button variant="ghost" size="sm" onClick={markAllRead} className="h-auto p-1 text-xs text-primary">Marcar tudo como lido</Button>
+              </div>
+              <div className="max-h-[300px] overflow-y-auto">
+                {notifications.length === 0 ? (
+                  <div className="p-4 text-center text-sm text-muted-foreground">Nenhuma notificação nova.</div>
+                ) : (
+                  notifications.map(notif => (
+                    <DropdownMenuItem key={notif.id} className="flex flex-col items-start gap-1 p-4 cursor-default focus:bg-muted">
+                      <div className="flex w-full items-center justify-between">
+                        <span className={`font-semibold text-sm ${notif.read ? 'text-muted-foreground' : 'text-foreground'}`}>{notif.title}</span>
+                        <span className="text-[10px] text-muted-foreground">{notif.time}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground line-clamp-2">{notif.description}</p>
+                    </DropdownMenuItem>
+                  ))
+                )}
+              </div>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="justify-center text-center text-xs font-semibold text-primary cursor-pointer hover:underline">
+                 Ver todas as notificações
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
